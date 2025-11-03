@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="1" name="Compra exitosa de productos en SauceDemo para facilitar la adquisición eficiente y segura" skipped="0" tests="1" time="17.52" timestamp="2025-11-03 03:48:25"><testcase name="Un usuario realiza una compra completa y recibe confirmación de su pedido"><failure message="Expected condition failed: waiting for By.cssSelector: #checkout to be present (tried for 5 second(s) with 100 milliseconds interval)&#10;Build info: version: '4.29.0', revision: '5fc1ec94cb'&#10;System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.16'&#10;Driver info: driver.version: unknown" type="net.thucydides.core.webdriver.exceptions.ElementShouldBePresentException">Expected condition failed: waiting for By.cssSelector: #checkout to be present (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.29.0', revision: '5fc1ec94cb'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.16'
+Driver info: driver.version: unknown</failure><system-err>Expected condition failed: waiting for By.cssSelector: #checkout to be present (tried for 5 second(s) with 100 milliseconds interval)
+Build info: version: '4.29.0', revision: '5fc1ec94cb'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.16'
+Driver info: driver.version: unknown&#13;
+com.banco.tasks.CompletarCompra.performAs(CompletarCompra.java:30)&#13;
+com.banco.stepdefinitions.CompraStepDefinitions.completaDatosEnvio(CompraStepDefinitions.java:50)&#13;
+worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)&#13;
+worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)&#13;
+</system-err></testcase></testsuite>
