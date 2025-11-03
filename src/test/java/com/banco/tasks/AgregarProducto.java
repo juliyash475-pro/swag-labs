@@ -1,29 +1,30 @@
 package com.banco.tasks;
 
+import com.banco.ui.ProductsPage;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
-import net.serenitybdd.screenplay.Tasks;
-import net.serenitybdd.screenplay.targets.Target;
+import org.openqa.selenium.By;
+
+import static net.serenitybdd.screenplay.Tasks.instrumented;
 
 public class AgregarProducto implements Task {
+    private final String producto;
 
-    private final String nombreProducto;
-
-    public AgregarProducto(String nombreProducto) {
-        this.nombreProducto = nombreProducto;
+    public AgregarProducto(String producto) {
+        this.producto = producto;
     }
 
-    public static AgregarProducto agregarProducto(String nombreProducto) {
-        return Tasks.instrumented(AgregarProducto.class, nombreProducto);
+    public static AgregarProducto alCarrito(String producto) {
+        return instrumented(AgregarProducto.class, producto);
     }
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        Target botonAgregar = Target.the("botón agregar al carrito para " + nombreProducto)
-            .locatedBy("//div[text()='" + nombreProducto + "']/ancestor::div[@class='inventory_item']//button[contains(@id,'add-to-cart')]");
+        By botonAgregar = By.xpath("//div[text()='" + producto + "']/ancestor::div[@class='inventory_item']//button");
         actor.attemptsTo(
-            Click.on(botonAgregar)
+            Click.on(botonAgregar),
+            Click.on(ProductsPage.CART_BUTTON)
         );
     }
 }

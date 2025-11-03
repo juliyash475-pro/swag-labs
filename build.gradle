@@ -30,7 +30,7 @@ ext {
 }
 
 dependencies {
-    // 🔹 Núcleo de Serenity y Screenplay
+    // 🔹 Serenity core y Screenplay
     testImplementation "net.serenity-bdd:serenity-core:${serenity_version}"
     testImplementation "net.serenity-bdd:serenity-junit:${serenity_version}"
     testImplementation "net.serenity-bdd:serenity-screenplay:${serenity_version}"
@@ -39,33 +39,33 @@ dependencies {
     testImplementation "net.serenity-bdd:serenity-rest-assured:${serenity_version}"
     testImplementation "net.serenity-bdd:serenity-screenplay-rest:${serenity_version}"
 
-    // 🔹 Cucumber 7 (compatible con Serenity 4.2.x)
+    // 🔹 Cucumber 7 compatible con Serenity 4.2.x
     testImplementation "net.serenity-bdd:serenity-cucumber:${serenity_version}"
     testImplementation "io.cucumber:cucumber-java:7.14.0"
     testImplementation "io.cucumber:cucumber-junit:7.14.0"
 
-    // 🔹 Selenium (si usas navegador)
+    // 🔹 Selenium WebDriver
     testImplementation "org.seleniumhq.selenium:selenium-java:4.13.0"
 
-    // 🔹 Soporte de assertions y logging
+    // 🔹 Logging y assertions
     testImplementation "org.assertj:assertj-core:${assertj_core_version}"
     implementation "ch.qos.logback:logback-classic:${logback_classic_version}"
 
-    // 🔹 JUnit 4 (necesario para @RunWith)
+    // 🔹 JUnit 4 (para @RunWith)
     testImplementation "junit:junit:4.13.2"
 }
 
-
 test {
-    useJUnit() // Ejecuta con JUnit 4
+    useJUnit() // Usa JUnit 4 con Serenity
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+    finalizedBy aggregate // Genera el reporte Serenity automáticamente
 }
 
 serenity {
     reports = ["single-page-html"]
 }
-
-gradle.startParameter.continueOnFailure = true
-test.finalizedBy(aggregate, reports)
 
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'

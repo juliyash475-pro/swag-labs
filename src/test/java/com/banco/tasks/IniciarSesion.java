@@ -5,28 +5,28 @@ import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.Tasks;
-import com.banco.ui.PaginaLogin;
+import com.banco.ui.LoginPage;
 
 public class IniciarSesion implements Task {
 
-    private final String username;
-    private final String password;
+    private final String usuario;
+    private final String clave;
 
-    public IniciarSesion(String username, String password) {
-        this.username = username;
-        this.password = password;
+    public IniciarSesion(String usuario, String clave) {
+        this.usuario = usuario;
+        this.clave = clave;
     }
 
-    public static IniciarSesion loguearse(String username, String password) {
-        return Tasks.instrumented(IniciarSesion.class, username, password);
+    public static IniciarSesion con(String usuario, String clave) {
+        return Tasks.instrumented(IniciarSesion.class, usuario, clave);
     }
 
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-            Enter.theValue(username).into(PaginaLogin.CAMPO_USERNAME),
-            Enter.theValue(password).into(PaginaLogin.CAMPO_PASSWORD),
-            Click.on(PaginaLogin.BOTON_LOGIN)
+            Enter.theValue(usuario).into(LoginPage.USERNAME_FIELD),
+            Enter.theValue(clave).into(LoginPage.PASSWORD_FIELD),
+            Click.on(LoginPage.LOGIN_BUTTON)
         );
     }
 }
