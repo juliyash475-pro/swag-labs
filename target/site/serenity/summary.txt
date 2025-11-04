@@ -1,4 +1,4 @@
-Serenity report generated 03-11-2025 16:36:33
+Serenity report generated 04-11-2025 08:18:56
 
 Number of scenarios:  1
 Number of test cases: 1
